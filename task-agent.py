@@ -1,12 +1,12 @@
 import os
 from dotenv import load_dotenv
-from openai import OpenAI
+from groq import Groq
 
 # load env
 load_dotenv()
 
 # create an OpenAi object
-client = OpenAI()
+client = Groq()
 
 # read task from the txt file
 def read_tasks(filepath):
@@ -41,13 +41,13 @@ def summarize_tasks(tasks):
     """
 
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="llama-3.3-70b-versatile",
         messages=[
             {
-            "role": "user",
-            "content": prompt
+                "role": "user",
+                "content": prompt,
             }
-        ]
+        ],
     )
     
     return response.choices[0].message.content
